@@ -1,4 +1,4 @@
-# Bilig
+# Local MLX Server Tests - Bilig
 
 16 GB belleği olan bir MacBook Pro'da (M2 Pro) Gemma 4 12B'yi olabildiğince hızlı ve doğru çalıştırmak için kurulmuş yerel bir MLX sunucusu, onu hızlandıran ekler ve aynı testten geçmiş yerel modellerin karşılaştırması.
 
