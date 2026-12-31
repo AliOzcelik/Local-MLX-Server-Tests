@@ -1,0 +1,33 @@
+#!/bin/sh
+set -eu
+export BILIG_CWD="$PWD"
+cd "$(dirname "$0")"
+case "${1:-help}" in
+  mlx) shift; exec .venv/bin/python native_mlx.py "$@" ;;
+  chat)
+     model=${2:-Qwen3.5-4B-NVFP4}
+     test -f "models/$model/REVISION" || { echo "Yerel model bulunamadı: $model" >&2; exit 2; }
+     exec .venv/bin/python chat_mlx.py "$model" ;;
+  belge) shift; exec .venv/bin/python belge.py "$@" ;;
+  sunucu) shift; exec .venv/bin/python sunucu.py "${@:-durum}" ;;
+  compare) exec python3 compare_mlx.py ;;
+  benchmark) shift; exec python3 bench.py "$@" ;;
+  llama) shift; exec python3 llama_local.py "$@" ;;
+  results) exec python3 report.py "results/${2:-ilk}" ;;
+  review) exec python3 scoring.py "results/${2:-ilk}" ;;
+  standart) shift; exec .venv/bin/python standart.py "$@" ;;
+  test) exec .venv/bin/python -m unittest -v ;;
+  *) printf '%s\n' 'Bilig · Yerel model ölçümü' \
+       './bilig benchmark --run deneme --models qwen3.5:4b-mlx' \
+       './bilig benchmark --help' \
+       './bilig mlx Qwen3.5-4B-NVFP4 --cache --run deneme' \
+       './bilig chat Qwen3.5-4B-NVFP4' \
+       './bilig belge notlar.md' \
+       './bilig sunucu baslat | durdur | durum' \
+       './bilig compare' \
+       './bilig standart Qwen3.5-2B-4bit' \
+       './bilig llama --run deneme' \
+       './bilig review deneme' \
+       './bilig results deneme' \
+       './bilig test' ;;
+esac
